@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,6 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("captureit-theme");
+      document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+    })();
+  </script>
 </head>
 <body>
   <header class="navbar">
@@ -24,9 +30,15 @@
         <a href="#shortcuts">Shortcuts</a>
         <a href="#build">Build</a>
       </nav>
-      <a href="https://github.com/hailyduong/capture-it" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
-        GitHub Repo
-      </a>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" title="Toggle dark/light mode">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-label">Light</span>
+        </button>
+        <a href="https://github.com/hailyduong/capture-it" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+          GitHub Repo
+        </a>
+      </div>
     </div>
   </header>
 

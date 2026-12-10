@@ -20,6 +20,37 @@ const activeStyleName = document.getElementById("activeStyleName");
 const activeStyleDesc = document.getElementById("activeStyleDesc");
 const capButtons = document.querySelectorAll(".cap-btn");
 const copyBuildBtn = document.getElementById("copyBuildBtn");
+const themeToggle = document.getElementById("themeToggle");
+
+function getTheme() {
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+}
+
+function updateThemeToggleUI(theme) {
+  if (!themeToggle) return;
+  const icon = themeToggle.querySelector(".theme-icon");
+  const label = themeToggle.querySelector(".theme-label");
+  if (theme === "dark") {
+    if (icon) icon.textContent = "☀";
+    if (label) label.textContent = "Light";
+    themeToggle.setAttribute("aria-label", "Switch to light mode");
+  } else {
+    if (icon) icon.textContent = "☾";
+    if (label) label.textContent = "Dark";
+    themeToggle.setAttribute("aria-label", "Switch to dark mode");
+  }
+}
+
+if (themeToggle) {
+  updateThemeToggleUI(getTheme());
+  themeToggle.addEventListener("click", () => {
+    const next = getTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("captureit-theme", next);
+    updateThemeToggleUI(next);
+    renderPreview();
+  });
+}
 
 function widthProfile(styleId, t) {
   switch (styleId) {
@@ -89,6 +120,11 @@ function renderPreview() {
 
   const baseHalfWidth = 6.5;
   const shadowOffset = { x: 4, y: 6 };
+  const isDark = getTheme() === "dark";
+  const strokeColor = isDark ? "#3B82F6" : "#2563EB";
+  const capOutline = isDark ? "#E2E8F0" : "#1E293B";
+  const shadowColor = isDark ? "rgba(0,0,0,0.45)" : "rgba(20,27,41,0.14)";
+  const endpointColor = isDark ? "#E2E8F0" : "#1E293B";
 
   let bodyMarkup = "";
 
@@ -102,8 +138,8 @@ function renderPreview() {
     const d = `M ${p0.x} ${p0.y} C ${p1.x} ${p1.y}, ${p2.x} ${p2.y}, ${p3.x} ${p3.y}`;
     bodyMarkup = `
       <path d="${d}" transform="translate(${shadowOffset.x}, ${shadowOffset.y})"
-        fill="none" stroke="rgba(20,27,41,0.14)" stroke-width="11" stroke-linecap="round" ${dashAttr} />
-      <path d="${d}" fill="none" stroke="#2563EB" stroke-width="11" stroke-linecap="round" ${dashAttr} />
+        fill="none" stroke="${shadowColor}" stroke-width="11" stroke-linecap="round" ${dashAttr} />
+      <path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round" ${dashAttr} />
     `;
   } else {
     const steps = 64;
@@ -121,8 +157,8 @@ function renderPreview() {
     }
     const points = [...upper, ...lower].join(" ");
     bodyMarkup = `
-      <polygon points="${points}" transform="translate(${shadowOffset.x}, ${shadowOffset.y})" fill="rgba(20,27,41,0.14)" />
-      <polygon points="${points}" fill="#2563EB" />
+      <polygon points="${points}" transform="translate(${shadowOffset.x}, ${shadowOffset.y})" fill="${shadowColor}" />
+      <polygon points="${points}" fill="${strokeColor}" />
     `;
   }
 
@@ -143,7 +179,7 @@ function renderPreview() {
     };
     capsMarkup += `
       <polygon points="${tip.x.toFixed(1)},${tip.y.toFixed(1)} ${left.x.toFixed(1)},${left.y.toFixed(1)} ${right.x.toFixed(1)},${right.y.toFixed(1)}"
-        fill="#2563EB" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" />
+        fill="${strokeColor}" stroke="${capOutline}" stroke-width="2" stroke-linejoin="round" />
     `;
   }
 
@@ -161,14 +197,14 @@ function renderPreview() {
     };
     capsMarkup += `
       <polygon points="${tip.x.toFixed(1)},${tip.y.toFixed(1)} ${left.x.toFixed(1)},${left.y.toFixed(1)} ${right.x.toFixed(1)},${right.y.toFixed(1)}"
-        fill="#2563EB" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" />
+        fill="${strokeColor}" stroke="${capOutline}" stroke-width="2" stroke-linejoin="round" />
     `;
   }
 
   previewSvg.innerHTML = `
     <g opacity="0.35">
-      <circle cx="${p0.x}" cy="${p0.y}" r="4.5" fill="#1E293B" />
-      <circle cx="${p3.x}" cy="${p3.y}" r="4.5" fill="#1E293B" />
+      <circle cx="${p0.x}" cy="${p0.y}" r="4.5" fill="${endpointColor}" />
+      <circle cx="${p3.x}" cy="${p3.y}" r="4.5" fill="${endpointColor}" />
     </g>
     ${bodyMarkup}
     ${capsMarkup}
