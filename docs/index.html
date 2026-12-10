@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capture It — Sketch-Style Screen Capture &amp; Annotation for macOS</title>
+  <meta name="description" content="A fast, native macOS screen capture and annotation studio with simplified sketch strokes, Snagit-style shadows &amp; torn edges, and instant JPEG/PNG/HEIC export." />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/app-icon.png" alt="Capture It App Icon" class="brand-icon" />
+        <span class="brand-name">Capture It</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#styles">Stroke Styles</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#build">Build</a>
+      </nav>
+      <a href="https://github.com/hailyduong/capture-it" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+        GitHub Repo
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Native macOS 14+ · SwiftUI &amp; ScreenCaptureKit
+          </div>
+          <h1>
+            Capture, sketch, and explain —
+            <span class="underline-sketch">effortlessly.</span>
+          </h1>
+          <p class="hero-subtitle">
+            A lightweight macOS screenshot &amp; annotation studio built for clarity.
+            Snap any region or window, mark it up with expressive sketch strokes,
+            shadows, and torn edges, then copy or export in one keystroke.
+          </p>
+          <div class="hero-actions">
+            <a href="#build" class="btn btn-primary">Build &amp; Run on macOS</a>
+            <a href="#styles" class="btn btn-ghost">Explore Stroke Styles →</a>
+          </div>
+          <ul class="hero-specs">
+            <li><strong>10</strong> stroke profiles</li>
+            <li><strong>11</strong> annotation tools</li>
+            <li><strong>JPEG · PNG · HEIC</strong> export</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="sketch-frame hero-card">
+            <img src="assets/hero-sketch.jpg" alt="Simplified sketch illustration of Capture It selecting a window region and annotating with an arrow, step badge, and callout" />
+            <div class="floating-chip chip-top">
+              <kbd>⌘⇧1</kbd> Region Capture
+            </div>
+            <div class="floating-chip chip-bottom">
+              <kbd>⌘C</kbd> Copy as JPEG
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Feature Pillars -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Workflow</span>
+          <h2>Three steps from screen to crystal-clear visual</h2>
+          <p>Designed to stay out of your way until you need it, then give you expressive tools without bloat.</p>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar-card">
+            <div class="pillar-img">
+              <img src="assets/capture-sketch.jpg" alt="Sketch illustration of overlapping macOS windows with dashed capture marquee and delay timer" />
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-num">01 · Instant Capture</span>
+              <h3>Region, Window &amp; Fullscreen</h3>
+              <p>
+                Trigger captures anywhere with global hotkeys or the floating HUD.
+                Capture It automatically hides its own windows before snapping and supports
+                3s, 5s, and 10s countdown delays for menus and hover states.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-img">
+              <img src="assets/annotate-sketch.jpg" alt="Sketch illustration of a torn-edge UI card with drop shadow, highlight, tapered arrow, and step badge" />
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-num">02 · Expressive Markup</span>
+              <h3>Snagit-Style Effects &amp; Bulk Edit</h3>
+              <p>
+                Add directional drop shadows, rounded corners, and torn jagged edges.
+                Marquee-select or <kbd>Shift</kbd>-click multiple annotations to edit shared
+                colors, widths, shadows, and stroke styles all at once.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-img">
+              <img src="assets/workflow-sketch.jpg" alt="Sketch illustration of clipboard and image frame flowing into exported file folders" />
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-num">03 · Zero-Friction I/O</span>
+              <h3>Paste, Drag-Drop &amp; Smart Export</h3>
+              <p>
+                Hit <kbd>⌘V</kbd> to edit any image from your clipboard or drop files straight
+                onto the canvas. Press <kbd>⌘C</kbd> to copy a compact JPEG, or <kbd>⌘S</kbd>
+                to save as JPEG, PNG, or HEIC.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Stroke Styles Showcase -->
+    <section id="styles" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Illustrator-Inspired Profiles</span>
+          <h2>10 organic stroke styles, live previewed</h2>
+          <p>Switch seamlessly between Line, Arrow, and Double-Arrow caps with variable-width calligraphic and sketch profiles.</p>
+        </div>
+
+        <div class="style-lab">
+          <div class="style-controls">
+            <div class="cap-toggle" role="group" aria-label="Cap preset">
+              <button type="button" class="cap-btn" data-cap="line">Line</button>
+              <button type="button" class="cap-btn active" data-cap="arrow">Arrow</button>
+              <button type="button" class="cap-btn" data-cap="double">Double</button>
+            </div>
+            <div class="style-pills" id="stylePills" role="listbox" aria-label="Stroke style">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="style-stage sketch-frame">
+            <div class="stage-meta">
+              <span id="activeStyleName" class="stage-title">Sketch</span>
+              <span id="activeStyleDesc" class="stage-desc">Natural hand-drawn variable-width stroke</span>
+            </div>
+            <svg id="strokePreviewSvg" viewBox="0 0 640 200" class="stage-svg" aria-label="Interactive stroke style preview">
+              <!-- Populated by app.js -->
+            </svg>
+            <div class="tool-chips">
+              <span>Arrow / Line</span>
+              <span>Pen</span>
+              <span>Rectangle</span>
+              <span>Ellipse</span>
+              <span>Text</span>
+              <span>Callout</span>
+              <span>Step Numbers</span>
+              <span>Highlight</span>
+              <span>Blur</span>
+              <span>Crop</span>
+              <span>Select</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shortcuts & Build -->
+    <section id="shortcuts" class="section">
+      <div class="container two-col">
+        <div class="panel">
+          <span class="section-kicker">Speed</span>
+          <h3>Essential Shortcuts</h3>
+          <div class="shortcut-list">
+            <div class="shortcut-row"><span>Region Capture</span><kbd>⌘⇧1</kbd></div>
+            <div class="shortcut-row"><span>Window Capture</span><kbd>⌘⇧2</kbd></div>
+            <div class="shortcut-row"><span>Fullscreen Capture</span><kbd>⌘⇧3</kbd></div>
+            <div class="shortcut-row"><span>Paste Clipboard Image</span><kbd>⌘V</kbd></div>
+            <div class="shortcut-row"><span>Copy Annotated JPEG</span><kbd>⌘C</kbd></div>
+            <div class="shortcut-row"><span>Export JPEG / PNG / HEIC</span><kbd>⌘S</kbd></div>
+            <div class="shortcut-row"><span>Multi-Select &amp; Bulk Edit</span><kbd>Shift + Click</kbd></div>
+            <div class="shortcut-row"><span>Delete Selected</span><kbd>⌫</kbd></div>
+          </div>
+        </div>
+
+        <div class="panel" id="build">
+          <span class="section-kicker">Open Source · macOS 14+</span>
+          <h3>Build &amp; Install Locally</h3>
+          <p class="panel-copy">
+            Written in pure Swift 6 with zero third-party runtime bloat. Clone the repository
+            and build the signed-ready <code>.app</code> bundle in seconds:
+          </p>
+          <pre class="code-block"><code>git clone https://github.com/hailyduong/capture-it.git
+cd capture-it
+./scripts/build-app.sh release
+cp -R .build/CaptureIt.app /Applications/CaptureIt.app
+open /Applications/CaptureIt.app</code></pre>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="copyBuildBtn">Copy Commands</button>
+            <a href="https://github.com/hailyduong/capture-it" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Source on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/app-icon.png" alt="Capture It" class="footer-icon" />
+        <span><strong>Capture It</strong> — Sketch-style screen capture &amp; annotation for macOS.</span>
+      </div>
+      <a href="https://github.com/hailyduong/capture-it" target="_blank" rel="noopener">github.com/hailyduong/capture-it</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
